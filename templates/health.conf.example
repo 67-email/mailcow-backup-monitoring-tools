@@ -1,0 +1,17 @@
+# sixseven Health Monitoring Configuration
+#
+# Copy to:
+#   /etc/sixseven/health.conf
+
+# Maximum acceptable age of the latest successful backup
+export HEALTH_BACKUP_MAX_AGE_HOURS="30"
+
+# Maintenance normally runs once per week
+export HEALTH_MAINTENANCE_MAX_AGE_DAYS="8"
+
+# Warn when the TLS certificate reaches this remaining lifetime
+export HEALTH_TLS_WARNING_DAYS="30"
+
+# Resource warning thresholds
+export HEALTH_DISK_WARNING_PERCENT="80"
+export HEALTH_MEMORY_WARNING_PERCENT="85"

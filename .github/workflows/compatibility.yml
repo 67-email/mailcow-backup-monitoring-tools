@@ -1,0 +1,78 @@
+name: Compatibility checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '30 8 * * 1'
+      timezone: Europe/Berlin
+
+permissions:
+  contents: read
+
+jobs:
+  compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    strategy:
+      fail-fast: false
+      matrix:
+        image:
+          - debian:13
+          - ubuntu:24.04
+          - ubuntu:26.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Run compatibility checks
+        run: |
+          docker run --rm -i \
+            -v "$GITHUB_WORKSPACE:/src:ro" \
+            -w /src "${{ matrix.image }}" \
+            bash -s <<'TEST'
+          set -Eeuo pipefail
+
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            bash shellcheck restic util-linux
+
+          bash --version
+          restic version
+          flock --version
+
+          for file in bin/*.sh lib/*.sh lib/health/*.sh \
+                      templates/*.conf.example; do
+            bash -n "$file"
+          done
+
+          shellcheck --shell=bash --severity=error \
+            bin/*.sh lib/*.sh lib/health/*.sh
+
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+
+          export RESTIC_REPOSITORY="$work/repository"
+          export RESTIC_PASSWORD="ci-test-only"
+
+          mkdir "$work/input"
+          echo "sixseven backup test" > "$work/input/test.txt"
+
+          restic init
+          restic backup --tag sixseven-daily "$work/input"
+          restic snapshots --json
+          restic check --read-data-subset=1G
+          restic restore latest --target "$work/restored"
+
+          cmp "$work/input/test.txt" \
+              "$work/restored$work/input/test.txt"
+
+          echo "All compatibility checks passed."
+          TEST

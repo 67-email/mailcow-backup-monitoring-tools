@@ -1,0 +1,40 @@
+# sixseven Backup Configuration
+#
+# Copy to:
+#   /etc/sixseven/backup.conf
+#
+# Then adapt all values marked CHANGEME.
+
+# External encrypted Restic repository
+export RESTIC_REPOSITORY="sftp:CHANGEME:/path/to/restic-repository"
+
+# Password is stored in a separate root-only file.
+export RESTIC_PASSWORD_FILE="/etc/sixseven/restic.password"
+
+# Mailcow installation
+export MAILCOW_DIR="/opt/mailcow-dockerized"
+
+# Temporary local Mailcow backup location
+export MAILCOW_BACKUP_LOCATION="/var/backups/mailcow"
+
+# Mailcow backup parallelism
+export MAILCOW_BACKUP_THREADS="2"
+
+# Restic retention
+export RESTIC_KEEP_DAILY="7"
+export RESTIC_KEEP_WEEKLY="4"
+export RESTIC_KEEP_MONTHLY="3"
+
+# Repository integrity check
+export RESTIC_CHECK_READ_DATA_SUBSET="1G"
+
+# Number of Mailcow detail logs to keep
+export MAILCOW_LOG_KEEP="10"
+
+# Number of Restic detail logs per category to keep
+export RESTIC_LOG_KEEP="10"
+
+# Optional: additional directories to back up, as a whitespace separated list.
+# For example an administrator home directory. Leave empty to back up only
+# the paths the script already covers.
+export EXTRA_BACKUP_PATHS=""

@@ -1,0 +1,42 @@
+# sixseven msmtp Configuration Example
+#
+# Copy to:
+#   /etc/msmtprc
+#
+# Replace all CHANGEME values.
+#
+# Recommended permissions:
+#   chown root:root /etc/msmtprc
+#   chmod 600 /etc/msmtprc
+
+defaults
+auth           on
+tls            on
+tls_trust_file /etc/ssl/certs/ca-certificates.crt
+
+# ------------------------------------------------------------
+# Regular sixseven health mail channel
+# ------------------------------------------------------------
+
+account sixseven
+host CHANGEME_REGULAR_SMTP_HOST
+port 587
+tls_starttls on
+from health@CHANGEME.example
+user CHANGEME_REGULAR_SMTP_USER
+passwordeval "cat /etc/sixseven/health-mail.password"
+
+# ------------------------------------------------------------
+# Independent external emergency mail channel
+# ------------------------------------------------------------
+
+account emergency
+host CHANGEME_EMERGENCY_SMTP_HOST
+port 465
+tls_starttls off
+from emergency@CHANGEME.example
+user CHANGEME_EMERGENCY_SMTP_USER
+passwordeval "cat /etc/sixseven/emergency-mail.password"
+
+
+account default : sixseven

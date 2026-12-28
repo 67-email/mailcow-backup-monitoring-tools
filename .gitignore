@@ -1,0 +1,34 @@
+# Runtime data
+logs/*
+state/*
+
+# Internal (non-public) guides
+internal/
+
+# Keep these directories
+!logs/.gitkeep
+!state/.gitkeep
+
+# Temporary files
+*.tmp
+*.swp
+*~
+.DS_Store
+
+# Backup copies
+*.bak
+*.backup
+
+# Local configuration and secrets
+backup.conf
+health.conf
+mail.conf
+msmtprc
+.env
+.env.*
+*.password
+*.secret
+*.credentials
+
+# Keep the example templates
+!*.example

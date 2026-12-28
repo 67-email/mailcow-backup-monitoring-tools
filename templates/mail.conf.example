@@ -1,0 +1,14 @@
+# sixseven Mail Notification Configuration
+#
+# Copy to:
+#   /etc/sixseven/mail.conf
+#
+# Replace all CHANGEME values.
+
+# Regular health notifications
+export HEALTH_MAIL_FROM="health@CHANGEME.example"
+export HEALTH_MAIL_TO="admin@CHANGEME.example"
+
+# Independent external emergency channel
+export EMERGENCY_MAIL_FROM="emergency@CHANGEME.example"
+export EMERGENCY_MAIL_TO="external-admin@CHANGEME.example"
